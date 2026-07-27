@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8" />
+<title>Reporte Tiendas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="../estilos/estilos.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+.page-break{
+  page-break-after: always;
+}
+</style>
+</head>
+
+
+<body>
+
+{% for tienda in rep1 %}
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+
+  <div class="gauge-wrap">
+    <canvas class="gauge" data-score="{{ tienda.score }}" data-max="105.0" width="240" height="130"></canvas>
+    <div class="gauge-center">{{ tienda.score }}</div>
+  </div>
+  <div class="header-center">
+    <div class="titulo">{{ tienda.tienda }}</div>
+    <div class="subinfo">
+        CODIGO: {{ tienda.codigo }}
+        |
+        FECHA : {{ tienda.fecha }}
+        |
+        HORA INICIO: {{ tienda.hora }}
+    </div>
+  </div>
+
+  <!----
+  <div class="titulo">{{ tienda.tienda }}</div>
+  -->
+  <div class="logo_lock">
+    <img src="../imagenes/logo.png" alt="Logo Lock" />
+  </div>
+</div>
+
+
+<div class="grid">
+
+  <!-- ========= COLUMNA 1 ========= -->
+  <div>
+    {% for bloque in tienda.col1 %}
+    <div class="section">
+      <div class="section-title">{{ bloque.titulo }}</div>
+
+      <table>
+        <tr>
+          <th>ProgramArea</th>
+          <th class="num">Encontrado</th>
+          <th class="num">Objetivo</th>
+          <th class="num">Max Point</th>
+          <th class="num">Puntaje</th>
+          <th class="num">Avance</th>
+        </tr>
+
+        {% for r in bloque.rows %}
+        <tr>
+          <td>{{ r.programa }}</td>
+          <td class="num">{{ r.encontrado }}</td>
+          <td class="num">{{ r.objetivo }}</td>
+          <td class="num">{{ r.max }}</td>
+          <td class="num">{{ r.puntaje }}</td>
+          <td class="num">{{ r.avance }}%</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+  </div>
+
+
+  <!-- ========= COLUMNA 2 ========= -->
+  <div>
+    {% for bloque in tienda.col2 %}
+    <div class="section">
+      <div class="section-title">{{ bloque.titulo }}</div>
+
+      <table>
+        <tr>
+          <th>ProgramArea</th>
+          <th class="num">Encontrado</th>
+          <th class="num">Objetivo</th>
+          <th class="num">Max</th>
+          <th class="num">Puntaje</th>
+          <th class="num">Avance</th>
+        </tr>
+
+        {% for r in bloque.rows %}
+        <tr>
+          <td>{{ r.programa }}</td>
+          <td class="num">{{ r.encontrado }}</td>
+          <td class="num">{{ r.objetivo }}</td>
+          <td class="num">{{ r.max }}</td>
+          <td class="num">{{ r.puntaje }}</td>
+          <td class="num">{{ r.avance }}%</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+  </div>
+
+
+  <!-- ========= COLUMNA 3 ========= 
+  <div>
+    {% for bloque in tienda.col3 %}
+    <div class="section">
+      <div class="section-title">{{ bloque.titulo }}</div>
+
+      <table>
+        <tr>
+          <th>ProgramArea</th>
+          <th class="num">Encontrado</th>
+          <th class="num">Objetivo</th>
+          <th class="num">Max</th>
+          <th class="num">Puntaje</th>
+          <th class="num">Avance</th>
+        </tr>
+
+        {% for r in bloque.rows %}
+        <tr>
+          <td>{{ r.programa }}</td>
+          <td class="num">{{ r.encontrado }}</td>
+          <td class="num">{{ r.objetivo }}</td>
+          <td class="num">{{ r.max }}</td>
+          <td class="num">{{ r.puntaje }}</td>
+          <td class="num">{{ r.avance }}%</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+  </div>
+  -->
+</div>
+<div class="page-break"></div>
+
+<!-- ========= LISTAS ========= -->
+<div class="lista_complementaria">
+
+  <div class="section">
+    <div class="section-title">OPE POC-POC PRESENCIA</div>
+    <table>
+      <tr>
+        <th>Orden</th>
+        <th>Description</th>
+        <th class="num">Encontrado</th>
+        <th class="num">Objetivo</th>
+      </tr>
+
+      {% for r in tienda.presencia_detalle %}
+      <tr>
+        <td>{{ r.orden }}</td>
+        <td>{{ r.desc }}</td>
+        <td class="num">{{ r.enc }}</td>
+        <td class="num">{{ r.obj }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SKU's Imperdonables Faltantes</div>
+    <table>
+      <tr>
+        <th>SKU</th>
+      </tr>
+      {% for s in tienda.faltantes_imperdonables %}
+      <tr>
+        <td>{{ s.grupo }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SKU's Complementarios Faltantes</div>
+    <table>
+      <tr>
+        <th>SKU</th>
+      </tr>
+      {% for s in tienda.faltantes_complementarios %}
+      <tr>
+        <td>{{ s.grupo }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="lista_complementaria_2">
+  <div class = "columna">
+    <div class="section">
+      <div class="section-title">CAJAS AUTOCOBRO</div>
+      <table>
+        <tr>
+          <th>Pregunta</th>
+          <th class="num">Valor</th>
+        </tr>
+        {% for a in tienda.pregunta_cajas %}
+        <tr>
+          <td>{{ a.question }}</td>
+          <td class="num">{{ a.answer_value }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">EQUIPOS DE FRIO LLENOS AL 75% ACL EN LINEAL DE CAJA</div>
+      <table>
+        <tr>
+          <th>Observacion</th>
+          <th class="num">Encontrado</th>
+        </tr>
+        {% for a in tienda.equipo_lineal_frio %}
+        <tr>
+          <td>{{ a.observacion }}</td>
+          <td class="num">{{ a.encontrado }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <div class="section-title">PORTAFOLIO CHECKOUT</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Grupo</th>
+                <th class="num">Encontrados</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for grupo in tienda.reporte_checkout %}
+            <tr>
+                <td class="grupo">{{ grupo.Grupo }}</td>
+                <td class="num">{{ grupo.Cantidad }}</td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="page-break"></div>
+{% endfor %}
+
+
+<!-- ================= SCRIPT GLOBAL (TODOS LOS GAUGES) ================= -->
+<script src = "../JS/script.js"></script>
+
+</body>
+</html>
