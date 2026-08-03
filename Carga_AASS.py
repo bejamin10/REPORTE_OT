@@ -478,6 +478,19 @@ def main_aass():
         #-----------------------------------------------------------------------------------------------------------------------------------
         df_metrics_session = df_metrics_session.merge(Equipos_Lineal_Frio[['LLAVE', 'Observacion', 'Encontrado']], on = 'LLAVE', how = 'left')
 
+
+
+        df_metrics_session['Encontrado'] = (
+        df_metrics_session['Encontrado']
+        .fillna(0)
+        .astype(int)
+        )
+
+        df_metrics_session['Observacion'] = (
+        df_metrics_session['Observacion']
+        .fillna('Equipos de Frio encontrados en Lineal de Frio')
+        )
+
         reporte_kpi = generar_reportes_KPI(df_metrics_session)
         reporte_presencia = generar_reporte_presencia(df_metrics_tt_session)
         reporte_imperdonables_n = generar_reporte_faltantes(df_faltantes_n, df_total_imperdonables_n)

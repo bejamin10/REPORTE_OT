@@ -54,5 +54,5 @@ if reporte_cstores:
     generador_reportes(reporte_cstores, "CSTORES")
     reportes_generados = True
 
-if reportes_generados:
-    ejecutar_flujo_validacion()
+#if reportes_generados:
+#    ejecutar_flujo_validacion()
