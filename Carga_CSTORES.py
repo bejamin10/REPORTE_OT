@@ -22,7 +22,7 @@ def barra_de_carga(actual, total, largo_barra=40, mensaje="Procesando..."):
 
 
 def subir_excel(hoja):
-    carpeta = r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\CODBARRA\CARPETA1'
+    carpeta = r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\ESCRITORIO\CODBARRA\CARPETA1'
     archivos = glob.glob(os.path.join(carpeta, '*.xlsx'))
     #archivos = glob.glob(os.path.join(carpeta, '*.parquet'))
     dataframes = []
@@ -286,9 +286,9 @@ def main_cstores():
         df_frentes_tiendas = df_frentes.merge(df_sessions[['SessionUId', 'OutletName']], left_on='SessionUID', right_on='SessionUId', how='left')
         df_nduplicados = df_frentes_tiendas.drop_duplicates(subset=["OutletName", "ProductName"])
         df_nduplicados = df_nduplicados[['SessionUId', 'ProductName', 'SKU', 'BrandName', 'ProductCategory', 'SingleFacings', 'IsForeign', 'OutletName']]
-        df_imperdonables = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_CS_1125.xlsx')
-        df_complementario = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_CS_1125.xlsx', sheet_name = 'EST')
-        df_detalle_group = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\BD_SKU_RED_DETALLE.xlsx')
+        df_imperdonables = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_CS_1125.xlsx')
+        df_complementario = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_CS_1125.xlsx', sheet_name = 'EST')
+        df_detalle_group = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\BD_SKU_RED_DETALLE.xlsx')
         df_detalle_group = df_detalle_group[['Product', 'SKU', 'Product Group Definition Name']]
         df_frentes_grupo = df_nduplicados.merge(df_detalle_group[['Product', 'Product Group Definition Name']], left_on='ProductName', right_on='Product', how='left')
         df_imperdonables_tienda = df_imperdonables.merge(df_frentes_grupo[['Product Group Definition Name', 'OutletName']], left_on=['IMPERDONABLES_1125'], right_on=['Product Group Definition Name'], how='left')
@@ -332,7 +332,7 @@ def main_cstores():
 
         df_metrics_session_preliminar = df_metrics.merge(df_sessions[['SessionUId', 'OutletName', 'OutletCode', 'SessionStartDateTime']], left_on='SessionUID', right_on='SessionUId', how='left')
         df_metrics_tt_session_preliminar_prev = df_metricas_tt.merge(df_sessions[['SessionUId', 'OutletName', 'OutletCode']], left_on='SessionUID', right_on='SessionUId', how='left')
-        df_tiendas_grupos = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\RELACIONES_CS_1125.xlsx')
+        df_tiendas_grupos = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\RELACIONES_CS_1125.xlsx')
         df_metrics_tt_session_preliminar = df_metrics_tt_session_preliminar_prev.merge(df_tiendas_grupos[['CustomerName', 'CustomerCode', 'SalesGroupName']], left_on='OutletCode', right_on='CustomerCode', how='left')
 
         orden_por_tienda = {

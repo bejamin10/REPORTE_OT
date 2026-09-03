@@ -173,8 +173,8 @@ def ejecutar_flujo_validacion():
         minuto_actual = ahora.minute
 
         PDF_RUTAS = [
-        fr"C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Reporte_OT\output\reporte_aass_{fecha_str}-{hora_str}.pdf",
-        fr"C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Reporte_OT\output\reporte_cstores_{fecha_str}-{hora_str}.pdf"
+        fr"C:\Users\bbartolome.DICHTER.000\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Reporte_OT\output\reporte_aass_{fecha_str}-{hora_str}.pdf",
+        fr"C:\Users\bbartolome.DICHTER.000\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Reporte_OT\output\reporte_cstores_{fecha_str}-{hora_str}.pdf"
         ]
 
         PDF_REPORTES = [ruta for ruta in PDF_RUTAS if os.path.exists(ruta)]
@@ -205,7 +205,7 @@ def ejecutar_flujo_validacion():
         elif es_tarde:
 
             try:
-                incompletos_AASS = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Session Incomplete\INCOMPLETOS_AUTOSERVICIO.xlsx')
+                incompletos_AASS = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Session Incomplete\INCOMPLETOS_AUTOSERVICIO.xlsx')
 
                 tabla_AASS_html = incompletos_AASS.to_html(
                     index=False,
@@ -218,7 +218,7 @@ def ejecutar_flujo_validacion():
                 tabla_AASS_html = "<p>No se está midiendo AASS.</p>"
 
             try:
-                incompletos_CSTORE = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Session Incomplete\INCOMPLETOS_C-STORE.xlsx')
+                incompletos_CSTORE = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\Session Incomplete\INCOMPLETOS_C-STORE.xlsx')
 
                 tabla_CSTORE_html = incompletos_CSTORE.to_html(
                     index=False,

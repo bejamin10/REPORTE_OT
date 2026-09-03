@@ -8,7 +8,7 @@ from Validacion_1 import ejecutar_flujo_validacion
 from HORA import fecha_hora
 
 reporte_autoservicios = main_aass()
-reporte_cstores = main_cstores()
+#reporte_cstores = main_cstores()
 
 env = Environment(loader=FileSystemLoader("vistas"), autoescape=True)
 os.makedirs("output", exist_ok=True)
@@ -50,9 +50,9 @@ if reporte_autoservicios:
     generador_reportes(reporte_autoservicios, "AASS")
     reportes_generados = True
 
-if reporte_cstores:
-    generador_reportes(reporte_cstores, "CSTORES")
-    reportes_generados = True
+#if reporte_cstores:
+#    generador_reportes(reporte_cstores, "CSTORES")
+#    reportes_generados = True
 
 #if reportes_generados:
 #    ejecutar_flujo_validacion()

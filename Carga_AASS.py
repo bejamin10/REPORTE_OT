@@ -21,7 +21,7 @@ def barra_de_carga(actual, total, largo_barra=40, mensaje="Procesando..."):
 
 
 def subir_excel(hoja):
-    carpeta = r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\CODBARRA\CARPETA2'
+    carpeta = r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\ESCRITORIO\CODBARRA\CARPETA2'
     archivos = glob.glob(os.path.join(carpeta, '*.xlsx'))
     #archivos = glob.glob(os.path.join(carpeta, '*.parquet'))
     dataframes = []
@@ -327,15 +327,15 @@ def main_aass():
         df_frentes_tiendas = df_frentes.merge(df_sessions[['SessionUId', 'OutletName']], left_on='SessionUID', right_on='SessionUId', how='left')
         df_nduplicados = df_frentes_tiendas.drop_duplicates(subset=["OutletName", "SessionUId","ProductName"])
         df_nduplicados = df_nduplicados[['SessionUId', 'ProductName', 'SKU', 'BrandName', 'ProductCategory', 'SingleFacings', 'IsForeign', 'OutletName']]
-        df_imperdonables = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_AASS_2025_NOV.xlsx')
-        df_complementario = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_AASS_2025_NOV.xlsx', sheet_name = 'EST')
-        df_detalle_group = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\BD_SKU_RED_DETALLE.xlsx')
-        df_checkout = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\ESCRITORIO\VSCODE\PRODUCTOS CHECKOUT.xlsx', sheet_name='Hoja1')
+        df_imperdonables = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_AASS_2025_NOV.xlsx')
+        df_complementario = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\GRUPOS_AASS_2025_NOV.xlsx', sheet_name = 'EST')
+        df_detalle_group = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\BD_SKU_RED_DETALLE.xlsx')
+        df_checkout = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\ESCRITORIO\VSCODE\PRODUCTOS CHECKOUT.xlsx', sheet_name='Hoja1')
         df_detalle_group = df_detalle_group[['Product', 'SKU', 'Product Group Definition Name']]
         #df_frentes_gruppo_sku = GRUPO DE PRODUCTO PARA CADA ITEM DE LA HOJA IR_ACTUAL (PRODUCTOS QUE SALIERON EN LA MEDICION)
         df_frentes_grupo_sku = df_nduplicados.merge(df_detalle_group[['Product', 'Product Group Definition Name']], left_on='ProductName', right_on='Product', how='left')
 
-        df_tiendas_imp_est = pd.read_excel(r'C:\Users\bbartolome.DICHTER\OneDrive - Lock & Asociados\Archivos de Bruno Manuel Rázuri Bocanegra - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\Relaciones_AASS_2025.xlsx')
+        df_tiendas_imp_est = pd.read_excel(r'C:\Users\bbartolome.DICHTER.000\OneDrive - Dichter & Neira\Archivos de Bruno Razuri - Arca Continental\PBI-ACL-Archivos\Validador_Carga_Tiendas_Grupos\Relaciones_AASS_2025.xlsx')
         df_tiendas_imp_est = df_tiendas_imp_est[['CustomerName', 'CustomerCode', 'COMPLEMENTARIO', 'SalesOrganizationCode']].copy()
         df_tiendas_imp_est["COMPLEMENTARIO"] = df_tiendas_imp_est["COMPLEMENTARIO"].replace({"0825_EST": "NORMAL","0825_EST_EXPRESS": "EXPRESS"})
         df_frentes_grupo_previo = df_frentes_grupo_sku.merge(df_tiendas_imp_est[['CustomerName', 'CustomerCode', 'COMPLEMENTARIO']], left_on=['OutletName'], right_on=['CustomerName'],how='left')
@@ -478,18 +478,8 @@ def main_aass():
         #-----------------------------------------------------------------------------------------------------------------------------------
         df_metrics_session = df_metrics_session.merge(Equipos_Lineal_Frio[['LLAVE', 'Observacion', 'Encontrado']], on = 'LLAVE', how = 'left')
 
-
-
-        df_metrics_session['Encontrado'] = (
-        df_metrics_session['Encontrado']
-        .fillna(0)
-        .astype(int)
-        )
-
-        df_metrics_session['Observacion'] = (
-        df_metrics_session['Observacion']
-        .fillna('Equipos de Frio encontrados en Lineal de Frio')
-        )
+        df_metrics_session['Encontrado'] = (df_metrics_session['Encontrado'].fillna(0).astype(int))
+        df_metrics_session['Observacion'] = (df_metrics_session['Observacion'].fillna('Equipos de Frio encontrados en Lineal de Frio'))
 
         reporte_kpi = generar_reportes_KPI(df_metrics_session)
         reporte_presencia = generar_reporte_presencia(df_metrics_tt_session)
